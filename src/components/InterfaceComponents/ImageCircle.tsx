@@ -42,6 +42,9 @@ export const ImageCircle = ({
 
   const containerRef = useRef<HTMLDivElement | null>(null)
   const [hover, setHover] = useState(false)
+  const circularTextSize = containerRef.current
+    ? containerRef.current.offsetWidth * 1.41
+    : 100
 
   return (
     <>
@@ -129,11 +132,7 @@ export const ImageCircle = ({
               onHover="speedUp"
               direction="clockwise"
               spinDuration={17}
-              size={
-                containerRef.current
-                  ? containerRef.current.offsetWidth * 1.41
-                  : 100
-              }
+              size={circularTextSize}
               fontSize={16}
               draggable
               hoverTilt={16}

@@ -14,7 +14,6 @@ import {
   type Theme,
 } from "@mui/material"
 import { UnrolledDonutChart } from "../../components/DonutChart/UnrolledDonutChart"
-
 import { DonutChart } from "../../components/DonutChart/DonutChart"
 import { getHoverTextStyling } from "../../helpers/HomepageHelpers"
 import { YearSlider } from "../../components/DonutChart/YearSlider"
@@ -27,7 +26,6 @@ import { createOutputCsvURL } from "../../helpers/DataHelpers"
 import { HomepageIcons } from "../../components/DonutChart/HomepageIcons"
 import { Acknowledgements } from "./Acknowledgements"
 import { AccessibleDonut } from "../../components/Accessibility/AccessibleDonut"
-import { useScreenSizes } from "../../hooks/useScreenSizes"
 
 type HomepageProps = {
   connectionsData: IndicatorConnection[]

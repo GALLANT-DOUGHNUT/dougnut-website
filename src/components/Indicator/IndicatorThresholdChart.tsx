@@ -51,8 +51,8 @@ export const IndicatorThesholdChart = ({
     nice: true,
   })
 
-  let maxY = 0
-  let minY = 0
+  let maxY
+  let minY
   if (isBounded) {
     maxY = Math.max(target, baseline, ...data.map((d) => d.value))
     minY = Math.min(target, baseline, ...data.map((d) => d.value))
