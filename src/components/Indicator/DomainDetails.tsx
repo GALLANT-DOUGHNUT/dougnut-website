@@ -15,7 +15,6 @@ import { DomainOverlay } from "./DomainOverlay"
 import { useScreenSizes } from "../../hooks/useScreenSizes"
 import { DomainDisplaySwitchButton } from "./DomainDisplaySwitchButton"
 import { DomainBadgeCircular } from "./DomainBadgeCircular"
-import { DomainBadgeRect } from "./DomainBadgeRect"
 
 type DetailsProps = {
   visible: boolean

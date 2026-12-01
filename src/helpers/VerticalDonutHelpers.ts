@@ -22,7 +22,7 @@ const initializeBarSegment = (
   wireframeId?: string
 ) => {
   const barId = domain.name.split(" ").join("_").toLowerCase()
-  let idString = type === "shortfall" ? "_shortfall" : "_overshoot"
+  const idString = type === "shortfall" ? "_shortfall" : "_overshoot"
 
   return group
     .append("g")

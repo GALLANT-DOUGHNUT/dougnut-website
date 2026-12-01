@@ -190,7 +190,7 @@ export const DomainConnectionsFlowchart = ({
         )
       )
       const angleOffset = nodeCount < 3 ? 0.38 : -0.4
-      let nodePosition = { x: 0, y: 0 }
+      let nodePosition
 
       if (isXs) {
         nodePosition = getMobileNodePosition(
