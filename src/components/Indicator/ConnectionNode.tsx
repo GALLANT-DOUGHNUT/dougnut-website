@@ -34,12 +34,14 @@ export const ConnectionNode = ({
     isCenter,
     setActiveNode,
   } = data
-  const { isXL, isSm, isLg } = useScreenSizes()
+  const { isXs, isXL, isSm, isLg } = useScreenSizes()
   const nodeText = label.split("_").join(" ")
   const locality = data.quarter.split("_")[0]
   const localityPadding = isLg
     ? "                                   "
-    : "                        "
+    : isXs
+      ? "                "
+      : "                        "
 
   const color = isCenter
     ? theme.palette.common.panelMain
@@ -48,8 +50,12 @@ export const ConnectionNode = ({
       : theme.palette.common.social
 
   const fontSize = useMemo(() => {
-    return isXL ? "1.1rem" : isSm ? "0.7rem" : "0.88rem"
-  }, [isXL, isSm])
+    if (isXs) return "0.48rem"
+    if (isSm) return "0.63rem"
+    if (isXL) return "1.1rem"
+    if (isLg) return "0.88rem"
+    return "0.74rem" // md
+  }, [isXs, isXL, isSm, isLg])
 
   const setConnections = (connectionName: string, quarter: string) => {
     const linkedConnections = connections.filter(
@@ -98,8 +104,20 @@ export const ConnectionNode = ({
           }
         }}
         sx={{
-          width: { sm: "102px", md: "102px", lg: "120px", xl: "150px" },
-          height: { sm: "102px", md: "102px", lg: "120px", xl: "150px" },
+          width: {
+            xs: "65px",
+            sm: "82px",
+            md: "102px",
+            lg: "120px",
+            xl: "150px",
+          },
+          height: {
+            xs: "65px",
+            sm: "82px",
+            md: "102px",
+            lg: "120px",
+            xl: "150px",
+          },
           "&:hover": { filter: "brightness(1.5)" },
           bgcolor: color,
           zIndex: 15,
