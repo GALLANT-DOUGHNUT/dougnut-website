@@ -61,9 +61,9 @@ As there is no database, data files are embedded _directly_ and built with the s
 
 - **GALLANT_Indicators_All.csv** - File containing the actual yearly data for the various Indicators. Linked to the dictionary file via the Domain Code (DMNCD) and Indicator Code (INDCD) headers
 
-- **Glasgow_Interconnections.csv** - A relatively standalone piece. Linked to the various Domains via their name and lens (i.e **LE** -> **Local / Ecological**). Qualitative descriptions on how domains influence one another.
+- **Glasgow_Interconnections.csv** - _A relatively standalone piece._ Links connectivity descriptions to the various Domains via Domain Name and Lens (i.e **LE** -> **Local / Ecological**). Qualitative descriptions on how domains influence one another.
 
-To update the population of Domains on the Doughnut, or their various Indicator data, one or more of the above files will need to be updated.
+To update which domains are shown on the Doughnut, **DomainData** should be updated. To update the population of Indicators that exist, both the **Indicators_Dictionary** and **GALLANT_Indicators_All** files should be updated.
 
 # Deployments
 
