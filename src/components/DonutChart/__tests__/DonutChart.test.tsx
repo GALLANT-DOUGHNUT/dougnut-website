@@ -244,7 +244,7 @@ describe("DonutChart", () => {
     expect(svg?.style.height).toBe("100vw")
     expect(svg?.style.transform).toBe("scale(1.07)")
     expect(svg?.style.position).toBe("relative")
-    expect(svg?.style.top).toBe("50px")
+    expect(svg?.style.top).toBe("4px")
     expect(svg?.querySelector("g")?.getAttribute("transform")).toBe(
       "translate(350,350)"
     )

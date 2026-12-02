@@ -14,7 +14,6 @@ import {
   type Theme,
 } from "@mui/material"
 import { UnrolledDonutChart } from "../../components/DonutChart/UnrolledDonutChart"
-
 import { DonutChart } from "../../components/DonutChart/DonutChart"
 import { getHoverTextStyling } from "../../helpers/HomepageHelpers"
 import { YearSlider } from "../../components/DonutChart/YearSlider"

@@ -1,73 +1,82 @@
-# React + TypeScript + Vite
+# Glasgow's Digital Doughnut
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This repo contains the source code used to build **Glasgow's Thriving Doughnut**, a roughly 10-year long portrait of the city within the framework of Doughnut Economics.
 
-Currently, two official plugins are available:
+Glasgow's standing is described across over 40 **Domains**. These are categories that describe an aspect of life on Earth. Each domain pertains to one of four different _lenses_:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Local Social
+- Local Ecological
+- Global Social
+- Global Ecological
 
-## React Compiler
+Within a particular domain, we may have defined various **Indicators**, which are metrics or measurements that have been compiled to quantify Glasgow's standing in that particular domain. These indicators are based on numeric data from various surveys and studies.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Note: Not all domains have indicators defined for them**
 
-## Expanding the ESLint configuration
+# Technologies
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### React + TypeScript + Vite
 
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
+This project is now written in Typescript using the React library, after an initial version was created in javascript. Vite is used here as a build tool and as a local development server.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+The project is also configured with ESLint, a code analysis tool for identifying problematic patterns and issues in the code.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
+Yarn is the package manager, used to install packages and for running local development scripts.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Additional Packages
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
+- **d3** is used to draw Arcs and Rectangles
+- **React-Flow** is used to visualise interconnections
+- **visx** is used for drawing Threshold Charts for various Indicators
+- **papaparse** is used for parsing input csv files
 
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
+# Getting Started
+
+### Local Development
+
+To run the site locally, you must first have `yarn` installed. Once this is installed, from the main directory (the one containing `package.json`), run the following commands in a terminal:
+
+- `yarn install`
+- `yarn dev`
+
+Voila! This should start the local development server, and make the site accessible at localhost:5173.
+
+To run ESLint, which flags any issues with the code:
+
+- `yarn lint`
+
+Unit tests can be run with:
+
+- `yarn test`
+
+### Project Structure
+
+This site currently does not have an accompanying back-end, **_but this is being considered for future development._** Watch this space 🚀
+
+As there is no database, data files are embedded _directly_ and built with the source code. The main data files are in `> src > data`. This site is built from 4 different input files:
+
+- **DomainData.ts** - Base definitions for the Domains that are displayed on the Doughnut itself. Defines the name of each Domain, its lens and the icon used to display it. Contains the text used to display the `Thriving Definition` and `What could this look like?` sections
+
+- **Indicators_Dictionary v3.0.csv** - A dictionary file for various indicators defined within each Domain. Cross-referenced against `DomainData` by the Domain Name and lens (i.e Local / Social). Contains specific information for each indicator, including `Baseline` and `Ambition` values, narrative text for each Indicator (and for the Domain) and `Primary` status (whether it's shown on the Dougnut itself)
+
+- **GALLANT_Indicators_All.csv** - File containing the actual yearly data for the various Indicators. Linked to the dictionary file via the Domain Code (DMNCD) and Indicator Code (INDCD) headers
+
+- **Glasgow_Interconnections.csv** - _A relatively standalone piece._ Links connectivity descriptions to the various Domains via Domain Name and Lens (i.e **LE** -> **Local / Ecological**). Qualitative descriptions on how domains influence one another.
+
+To update which domains are shown on the Doughnut, **DomainData** should be updated. To update the population of Indicators that exist, both the **Indicators_Dictionary** and **GALLANT_Indicators_All** files should be updated.
+
+# Deployments
+
+The production site is hosted on **Vercel** - Changes in the `master` branch will result in a direct deployment to the Production environment on Vercel. Pushes to other branches result in a new Preview build being created.
+
+There is (currently) no back-end to this application. The only deployed resource is a front-end site.
+
+# Want to fry your own Doughnut? 🍩
+
+This repo is publicly accessible and may be used as a template for other cities. To build your own city's portrait, you will need to modify the files inside the `> src > data` directory.
+
+All Domains must be specified in `DomainData.ts`, **_for the Doughnut to render you must specify at least one Domain within each of the 4 lenses._**
+
+You may specify as many or as little Indicators as you choose within the Indicators Dictionary and Data files, but any you specify must adhere to the file structure currently implemented.
+
+Any Domains that don't have corresponding Indicator data will display a `Not Known` tooltip when hovered.

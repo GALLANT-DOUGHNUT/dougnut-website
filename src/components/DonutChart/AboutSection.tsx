@@ -431,6 +431,7 @@ export const AboutSection = ({
                 Sample Indicator Data
               </Typography>
               <IndicatorThesholdChart
+                id={"testChart"}
                 width={0.26 * window.innerWidth}
                 height={240}
                 margin={{ top: 20, bottom: 23, left: 55, right: 22 }}

@@ -8,7 +8,6 @@ import { arc } from "d3-shape"
 import Icons from "../Icons"
 import { easeLinear } from "d3-ease"
 import { interpolate } from "d3-interpolate"
-import type { Domain } from "domain"
 
 const socialSamples = [
   {

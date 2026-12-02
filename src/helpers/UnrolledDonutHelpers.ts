@@ -22,7 +22,7 @@ const initializeBarSegment = (
   wireframeId?: string
 ) => {
   const barId = domain.name.split(" ").join("_").toLowerCase()
-  let idString = type === "shortfall" ? "_shortfall" : "_overshoot"
+  const idString = type === "shortfall" ? "_shortfall" : "_overshoot"
 
   return group
     .append("g")
@@ -310,18 +310,31 @@ const createGraphLabels = (
 
 const redrawGraphLabels = (geometry: UnrolledGeometry) => {
   const { windowHeight, windowWidth } = geometry
+  const fontSize = windowWidth < 900 ? "13px" : "18px"
 
   let selection = select(`#global-social-foundation-label`)
-  selection.attr("x", 0.25 * windowWidth).attr("y", windowHeight / 2 + 72)
+  selection
+    .attr("x", 0.25 * windowWidth)
+    .attr("y", windowHeight / 2 + 72)
+    .style("font-size", fontSize)
 
   selection = select(`#local-social-foundation-label`)
-  selection.attr("x", 0.75 * windowWidth).attr("y", windowHeight / 2 + 72)
+  selection
+    .attr("x", 0.75 * windowWidth)
+    .attr("y", windowHeight / 2 + 72)
+    .style("font-size", fontSize)
 
   selection = select(`#local-ecological-ceiling-label`)
-  selection.attr("x", 0.75 * windowWidth).attr("y", windowHeight / 2 - 72)
+  selection
+    .attr("x", 0.75 * windowWidth)
+    .attr("y", windowHeight / 2 - 72)
+    .style("font-size", fontSize)
 
   selection = select(`#global-ecological-ceiling-label`)
-  selection.attr("x", 0.25 * windowWidth).attr("y", windowHeight / 2 - 72)
+  selection
+    .attr("x", 0.25 * windowWidth)
+    .attr("y", windowHeight / 2 - 72)
+    .style("font-size", fontSize)
 }
 
 const createSocialIcons = (
@@ -371,7 +384,8 @@ const redrawSocialIcons = (
   data: DomainData[],
   geometry: UnrolledGeometry,
   xScale: ScaleBand<string>,
-  onMouseOver: (event: MouseEvent, data: DomainData) => void
+  onMouseOver: (event: MouseEvent, data: DomainData) => void,
+  iconSize: number
 ) => {
   const { windowWidth, windowHeight } = geometry
 
@@ -383,9 +397,13 @@ const redrawSocialIcons = (
     imgIcon
       .attr(
         "x",
-        (d) => xScale(d.name)! * windowWidth + 0.006 * windowWidth
+        (d) =>
+          xScale(d.name)! * windowWidth +
+          (xScale.bandwidth() * windowWidth - iconSize) / 2.4
       )
       .attr("y", windowHeight / 2 + 15)
+      .attr("width", iconSize)
+      .attr("height", iconSize)
   })
 }
 
@@ -437,12 +455,12 @@ const redrawEcologicalIcons = (
   data: DomainData[],
   geometry: UnrolledGeometry,
   xScale: ScaleBand<string>,
-  onMouseOver: (event: MouseEvent, data: DomainData) => void
+  onMouseOver: (event: MouseEvent, data: DomainData) => void,
+  iconSize: number
 ) => {
   const { windowWidth, windowHeight } = geometry
 
   data.forEach((domain: DomainData) => {
-    const distance = domain.quarter === "global_ecological" ? 0.015 : 0.019
     const imgIconId = domain.name + "_outer_img"
     const escapedImg = CSS.escape(imgIconId)
     const imgIcon = select<SVGImageElement, DomainData>(`#${escapedImg}`)
@@ -450,9 +468,13 @@ const redrawEcologicalIcons = (
     imgIcon
       .attr(
         "x",
-        (d) => xScale(d.name)! * windowWidth + distance * windowWidth
+        (d) =>
+          xScale(d.name)! * windowWidth +
+          (xScale.bandwidth() * windowWidth - iconSize) / 2.4
       )
       .attr("y", windowHeight / 2 - 45)
+      .attr("width", iconSize)
+      .attr("height", iconSize)
   })
 }
 
@@ -633,7 +655,6 @@ export const redrawChart = (
   redrawEcologicalGraphSegments(geometry)
   redrawGraphLabels(geometry)
 
-  // Redraw the Social Bars
   const socialDomains = data.filter((d) => d.quarter.includes("social"))
   const localSocial = socialDomains.filter((sd) =>
     sd.quarter.includes("local")
@@ -642,22 +663,6 @@ export const redrawChart = (
     sd.quarter.includes("global")
   )
 
-  ;[localSocial, globalSocial].forEach((domainArray) => {
-    const xScale = scaleBand()
-      .range(
-        domainArray[0].quarter.includes("global") ? [0, 0.5] : [0.5, 1]
-      )
-      .domain(
-        domainArray[0].quarter.includes("global")
-          ? globalSocial.map((g) => g.name)
-          : localSocial.map((l) => l.name)
-      )
-
-    redrawSocialIcons(domainArray, geometry, xScale, onMouseOver)
-    redrawBars("shortfall", domainArray, geometry, xScale, year)
-  })
-
-  // Redraw the Ecological Bars
   const ecologicalDomains = data.filter((d) =>
     d.quarter.includes("ecological")
   )
@@ -669,6 +674,29 @@ export const redrawChart = (
     ed.quarter.includes("global")
   )
 
+  const iconSize = Math.min(
+    (0.5 * geometry.windowWidth) /
+      Math.max(socialDomains.length, ecologicalDomains.length),
+    30
+  )
+
+  // Redraw the social section
+  ;[localSocial, globalSocial].forEach((domainArray) => {
+    const xScale = scaleBand()
+      .range(
+        domainArray[0].quarter.includes("global") ? [0, 0.5] : [0.5, 1]
+      )
+      .domain(
+        domainArray[0].quarter.includes("global")
+          ? globalSocial.map((g) => g.name)
+          : localSocial.map((l) => l.name)
+      )
+
+    redrawSocialIcons(domainArray, geometry, xScale, onMouseOver, iconSize)
+    redrawBars("shortfall", domainArray, geometry, xScale, year)
+  })
+
+  // Redraw the ecological section
   ;[localEcological, globalEcological].forEach((domainArray) => {
     const xScale = scaleBand()
       .range(
@@ -680,7 +708,13 @@ export const redrawChart = (
           : localEcological.map((l) => l.name)
       )
 
-    redrawEcologicalIcons(domainArray, geometry, xScale, onMouseOver)
+    redrawEcologicalIcons(
+      domainArray,
+      geometry,
+      xScale,
+      onMouseOver,
+      iconSize
+    )
     redrawBars("overshoot", domainArray, geometry, xScale, year)
   })
 

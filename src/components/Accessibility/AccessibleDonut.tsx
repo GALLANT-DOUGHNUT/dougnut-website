@@ -41,6 +41,7 @@ export const AccessibleDonut = ({
         {data.map((domain) => {
           return (
             <AccessibleDomain
+              key={`domain-${domain.name}-${domain.quarter}`}
               domain={domain}
               year={year}
               allConnections={allConnections}

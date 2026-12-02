@@ -2,7 +2,7 @@ import Box from "@mui/material/Box"
 import type { SxProps } from "@mui/material/styles"
 import Typography from "@mui/material/Typography"
 import type { ResponsiveStyleValue } from "@mui/system"
-import { useRef, useState } from "react"
+import { useLayoutEffect, useRef, useState } from "react"
 import CircularText from "../Indicator/CircularText"
 
 export type CircularTextProps = {
@@ -42,6 +42,27 @@ export const ImageCircle = ({
 
   const containerRef = useRef<HTMLDivElement | null>(null)
   const [hover, setHover] = useState(false)
+  const [containerWidth, setContainerWidth] = useState(0)
+
+  useLayoutEffect(() => {
+    const element = containerRef.current
+    if (!element) return
+    const updateWidth = () => setContainerWidth(element.offsetWidth)
+    updateWidth()
+
+    const observer = new ResizeObserver(updateWidth)
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+
+  const circularTextSize = containerWidth ? containerWidth * 1.41 : 100
+  const leftOffset = containerWidth
+    ? `-${0.22 * containerWidth}px`
+    : `-0px`
+
+  const bottomOffset = containerWidth
+    ? `-${0.24 * containerWidth}px`
+    : `-0px`
 
   return (
     <>
@@ -120,8 +141,8 @@ export const ImageCircle = ({
           <Box
             sx={{
               position: "absolute",
-              left: `-${containerRef.current ? 0.22 * containerRef.current.offsetWidth : 0}px`,
-              bottom: `-${containerRef.current ? 0.24 * containerRef.current.offsetWidth : 0}px`,
+              left: leftOffset,
+              bottom: bottomOffset,
             }}
           >
             <CircularText
@@ -129,11 +150,7 @@ export const ImageCircle = ({
               onHover="speedUp"
               direction="clockwise"
               spinDuration={17}
-              size={
-                containerRef.current
-                  ? containerRef.current.offsetWidth * 1.41
-                  : 100
-              }
+              size={circularTextSize}
               fontSize={16}
               draggable
               hoverTilt={16}

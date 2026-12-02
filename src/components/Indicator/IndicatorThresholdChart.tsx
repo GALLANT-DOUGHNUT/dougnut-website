@@ -15,6 +15,7 @@ export const background = "#ffffff00"
 const defaultMargin = { top: 40, right: 30, bottom: 50, left: 40 }
 
 export type ThresholdProps = {
+  id: string
   width: number
   height: number
   margin?: { top: number; right: number; bottom: number; left: number }
@@ -25,6 +26,7 @@ export type ThresholdProps = {
 }
 
 export const IndicatorThesholdChart = ({
+  id,
   width,
   height,
   margin = defaultMargin,
@@ -51,8 +53,8 @@ export const IndicatorThesholdChart = ({
     nice: true,
   })
 
-  let maxY = 0
-  let minY = 0
+  let maxY
+  let minY
   if (isBounded) {
     maxY = Math.max(target, baseline, ...data.map((d) => d.value))
     minY = Math.min(target, baseline, ...data.map((d) => d.value))
@@ -151,7 +153,7 @@ export const IndicatorThesholdChart = ({
               .replace("Crimes per 10,000 population", "Crimes / 10k")}
           </text>
           <Threshold<IndicatorPoint>
-            id={`${Math.random()}`}
+            id={id}
             data={data}
             x={(d) => xScale(d.year)}
             y0={(d) => yScale(d.value)}

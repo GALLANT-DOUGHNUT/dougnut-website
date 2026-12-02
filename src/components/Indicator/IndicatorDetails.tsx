@@ -100,6 +100,7 @@ export const IndicatorDetails = ({ index, indicator }: IndicatorProps) => {
       </Box>
       <Box sx={graphStyles} aria-label="indicator-chart-container">
         <IndicatorThesholdChart
+          id={`${indicator.indicatorCode}-chart`}
           width={graphWidth}
           height={isXs ? 170 : 205}
           margin={{ top: 20, bottom: 23, left: 55, right: isXs ? 8 : 22 }}
