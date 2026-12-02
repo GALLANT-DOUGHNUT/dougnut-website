@@ -15,8 +15,8 @@ import type {
 } from "../types/CsvData"
 
 export const readCSVConnection = (csvRow: string[]) => {
-  const sourceDomainParts = csvRow[0].split(" ")
-  const targetDomainParts = csvRow[1].split(" ")
+  const sourceDomainParts = (csvRow[0] ?? "").split(" ")
+  const targetDomainParts = (csvRow[1] ?? "").split(" ")
 
   const newConnection: IndicatorConnection = {
     sourceName: sourceDomainParts
@@ -48,7 +48,7 @@ export const readIndicatorData = (csvRow: string[]): IndicatorCsv => {
     value: parseFloat(csvRow[3]),
     unit: csvRow[4],
     localAuthority: csvRow[5],
-    type: csvRow[6].toLowerCase() === "real" ? "real" : "imputed",
+    type: (csvRow[6] ?? "").toLowerCase() === "real" ? "real" : "imputed",
   }
 }
 
@@ -59,16 +59,20 @@ export const readDictionaryData = (csvRow: string[]): DictionaryCsv => {
     indicatorName: csvRow[2],
     indicatorCode: csvRow[3],
     importance:
-      csvRow[5].toLowerCase() === "primary" ? "primary" : "secondary",
+      (csvRow[5] ?? "").toLowerCase() === "primary"
+        ? "primary"
+        : "secondary",
     baseline: isNaN(parseFloat(csvRow[6])) ? null : parseFloat(csvRow[6]),
     target: isNaN(parseFloat(csvRow[7])) ? null : parseFloat(csvRow[7]),
     indicatorDefinition: csvRow[8],
     indicatorSource: csvRow[9],
     indicatorNote: csvRow[10],
     localOrGlobal:
-      csvRow[11].toLowerCase() === "local" ? "local" : "global",
+      (csvRow[11] ?? "").toLowerCase() === "local" ? "local" : "global",
     socialOrEcological:
-      csvRow[12].toLowerCase() === "social" ? "social" : "ecological",
+      (csvRow[12] ?? "").toLowerCase() === "social"
+        ? "social"
+        : "ecological",
     domainNarrative: csvRow[13],
     indicatorNarrative: csvRow[14],
   }

@@ -75,6 +75,8 @@ There is (currently) no back-end to this application. The only deployed resource
 
 This repo is publicly accessible and may be used as a template for other cities. To build your own city's portrait, you will need to modify the files inside the `> src > data` directory.
 
-All Domains must be specified in `DomainData.ts` - You may specify as many or as little Indicators as you choose within the Indicators Dictionary and Data files, but any you specify must adhere to the file structure currently implemented.
+All Domains must be specified in `DomainData.ts`, for the Doughnut to render you must specify at least one Domain within each of the 4 lenses.
+
+You may specify as many or as little Indicators as you choose within the Indicators Dictionary and Data files, but any you specify must adhere to the file structure currently implemented.
 
 Any Domains that don't have corresponding Indicator data will display a `Not Known` tooltip when hovered.

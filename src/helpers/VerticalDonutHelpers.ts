@@ -462,7 +462,10 @@ const redrawSocialIcons = (
       .attr("x", 0.55 * windowWidth)
       .attr(
         "y",
-        (d) => 0.22 * windowHeight + xScale(d.name)! * 0.77 * windowHeight
+        (d) =>
+          0.22 * windowHeight +
+          xScale(d.name)! * windowHeight * 0.77 +
+          (xScale.bandwidth() * windowHeight * 0.77 - iconSize) / 2.4
       )
       .attr("width", iconSize)
       .attr("height", iconSize)
@@ -531,7 +534,10 @@ const redrawEcologicalIcons = (
       .attr("x", 0.42 * windowWidth)
       .attr(
         "y",
-        (d) => 0.225 * windowHeight + xScale(d.name)! * 0.77 * windowHeight
+        (d) =>
+          0.22 * windowHeight +
+          xScale(d.name)! * windowHeight * 0.77 +
+          (xScale.bandwidth() * windowHeight * 0.77 - iconSize) / 2.4
       )
       .attr("width", iconSize)
       .attr("height", iconSize)
@@ -733,9 +739,11 @@ export const redrawVerticalChart = (
     ed.quarter.includes("global")
   )
 
-  const iconSize =
+  const iconSize = Math.min(
     (0.55 * geometry.windowHeight) /
-    Math.max(socialDomains.length, ecologicalDomains.length)
+      Math.max(socialDomains.length, ecologicalDomains.length),
+    25
+  )
 
   // Redraw the social graph
   ;[localSocial, globalSocial].forEach((domainArray) => {

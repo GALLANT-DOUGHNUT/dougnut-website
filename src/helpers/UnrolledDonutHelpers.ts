@@ -397,7 +397,9 @@ const redrawSocialIcons = (
     imgIcon
       .attr(
         "x",
-        (d) => xScale(d.name)! * windowWidth + 0.006 * windowWidth
+        (d) =>
+          xScale(d.name)! * windowWidth +
+          (xScale.bandwidth() * windowWidth - iconSize) / 2.4
       )
       .attr("y", windowHeight / 2 + 15)
       .attr("width", iconSize)
@@ -459,7 +461,6 @@ const redrawEcologicalIcons = (
   const { windowWidth, windowHeight } = geometry
 
   data.forEach((domain: DomainData) => {
-    const distance = domain.quarter === "global_ecological" ? 0.015 : 0.019
     const imgIconId = domain.name + "_outer_img"
     const escapedImg = CSS.escape(imgIconId)
     const imgIcon = select<SVGImageElement, DomainData>(`#${escapedImg}`)
@@ -467,7 +468,9 @@ const redrawEcologicalIcons = (
     imgIcon
       .attr(
         "x",
-        (d) => xScale(d.name)! * windowWidth + distance * windowWidth
+        (d) =>
+          xScale(d.name)! * windowWidth +
+          (xScale.bandwidth() * windowWidth - iconSize) / 2.4
       )
       .attr("y", windowHeight / 2 - 45)
       .attr("width", iconSize)
