@@ -1,5 +1,7 @@
 # Glasgow's Digital Doughnut
 
+[![DOI](https://zenodo.org/badge/github/905780912.svg)](https://doi.org/10.5281/zenodo.24749026)
+
 This repo contains the source code used to build **Glasgow's Thriving Doughnut**, a roughly 10-year long portrait of the city within the framework of Doughnut Economics.
 
 Glasgow's standing is described across over 40 **Domains**. These are categories that describe an aspect of life on Earth. Each domain pertains to one of four different _lenses_:
@@ -80,3 +82,9 @@ All Domains must be specified in `DomainData.ts`, **_for the Doughnut to render 
 You may specify as many or as little Indicators as you choose within the Indicators Dictionary and Data files, but any you specify must adhere to the file structure currently implemented.
 
 Any Domains that don't have corresponding Indicator data will display a `Not Known` tooltip when hovered.
+
+# Citations
+
+The Glasgow Doughnut is a result of hard work from many colleagues within the GALLANT project. This code is publicly accessible, but if you go on to use the code presented here in your own work or research, please include a citation to this repository using this Digital Object Identifier (DOI):
+
+[![DOI](https://zenodo.org/badge/github/905780912.svg)](https://doi.org/10.5281/zenodo.24749026)
