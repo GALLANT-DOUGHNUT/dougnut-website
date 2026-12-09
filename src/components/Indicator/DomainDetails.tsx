@@ -17,6 +17,7 @@ import { DomainDisplaySwitchButton } from "./DomainDisplaySwitchButton"
 import { DomainBadgeCircular } from "./DomainBadgeCircular"
 
 type DetailsProps = {
+  donutData: DomainData[]
   visible: boolean
   domain: DomainData
   indicatorConnections: IndicatorConnection[]
@@ -29,6 +30,7 @@ type DetailsProps = {
 }
 
 export const DomainDetails = ({
+  donutData,
   visible,
   setVisible,
   domain,
@@ -119,6 +121,7 @@ export const DomainDetails = ({
               onClose={onClose}
             />
             <ConnectionsDetailsModal
+              donutData={donutData}
               showConnections={showConnections}
               openConnections={openConnections}
               setOpenConnections={setOpenConnections}
@@ -140,6 +143,7 @@ export const DomainDetails = ({
             </Fade>
             {showConnections ? (
               <DomainConnectionsFlowchart
+                donutData={donutData}
                 domain={domain}
                 connections={indicatorConnections}
                 openConnections={openConnections}

@@ -107,9 +107,7 @@ const makeDomain = (
   quarter,
   description: `${name} domain`,
   target: "Improve outcomes",
-  quotes: "",
   symbolId: "health.png",
-  videoHash: "",
   indicators: [
     {
       domainCode: name.toUpperCase().replaceAll(" ", "_"),
@@ -118,13 +116,8 @@ const makeDomain = (
       definition: "Example indicator",
       source: "Test data",
       note: "",
-      localOrGlobal: quarter.includes("local") ? "Local" : "Global",
-      socialOrEcological: quarter.includes("social")
-        ? "Social"
-        : "Ecological",
       domainName: name,
       indicatorNarrative: "",
-      domainNarrative: "",
       data: [
         {
           year: 2023,

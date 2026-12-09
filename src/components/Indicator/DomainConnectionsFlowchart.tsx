@@ -25,7 +25,6 @@ import {
   getNodePosition,
   redistributeMutualNodes,
 } from "../../helpers/ConnectionHelpers"
-import { domainData } from "../../data/DomainData"
 import { useScreenSizes } from "../../hooks/useScreenSizes"
 
 export type CustomSize = {
@@ -34,6 +33,7 @@ export type CustomSize = {
 }
 
 type FlowchartProps = {
+  donutData: DomainData[]
   domain: DomainData | null
   connections: IndicatorConnection[]
   openConnections: IndicatorConnection[]
@@ -44,10 +44,10 @@ type FlowchartProps = {
   containerSize?: CustomSize
 }
 
-const createNodes = () => {
+const createNodes = (domains: DomainData[]) => {
   const nodes: DomainNode[] = []
 
-  domainData.forEach((domain) => {
+  domains.forEach((domain) => {
     nodes.push({
       name: domain.name.replace(" and ", " & ").toLowerCase(),
       quarter: domain.quarter,
@@ -64,6 +64,7 @@ const nodeTypes = { indicator: ConnectionNode }
 const edgeTypes = { animated: AnimatedConnectionEdge }
 
 export const DomainConnectionsFlowchart = ({
+  donutData,
   domain,
   connections,
   openConnections,
@@ -71,7 +72,7 @@ export const DomainConnectionsFlowchart = ({
   setShowConnections,
   containerSize,
 }: FlowchartProps) => {
-  const nodeData = createNodes()
+  const nodeData = createNodes(donutData)
   const { isXs } = useScreenSizes()
 
   const containerRef = useRef<HTMLDivElement>(null)

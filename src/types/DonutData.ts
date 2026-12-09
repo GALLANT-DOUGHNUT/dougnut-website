@@ -8,9 +8,8 @@ export type DomainData = {
     | "local_social"
   description: string
   target: string
-  quotes: string
   symbolId: string
-  videoHash: string
+  order: number
   indicators: Indicator[]
   narrative?: string
 }
@@ -22,11 +21,8 @@ export type Indicator = {
   definition: string
   source: string
   note: string
-  localOrGlobal: string
-  socialOrEcological: string
   domainName: string
   indicatorNarrative: string
-  domainNarrative: string
   data: IndicatorPoint[]
   primary: boolean
   baseline: number | null // Baseline/worst case scenario that will be agreed with GCC

@@ -6,11 +6,12 @@ import type {
 } from "../types/DonutData"
 import connectionsCsv from "../data/Glasgow_Interconnections.csv?raw"
 import dataCsv from "../data/GALLANT_Indicators_All.csv?raw"
-import dictionaryCsv from "../data/Indicators_Dictionary v3.0.csv?raw"
-import { domainData } from "../data/DomainData"
+import domainDictionaryCsv from "../data/Domain_Dictionary v1.0.csv?raw"
+import indicatorDictionaryCsv from "../data/Indicators_Dictionary v4.0.csv?raw"
 import type {
-  DictionaryCsv,
+  DomainDictionaryCsv,
   IndicatorCsv,
+  IndicatorDictionaryCsv,
   OutputCsv,
 } from "../types/CsvData"
 
@@ -52,7 +53,30 @@ export const readIndicatorData = (csvRow: string[]): IndicatorCsv => {
   }
 }
 
-export const readDictionaryData = (csvRow: string[]): DictionaryCsv => {
+export const readDomainDictionaryItem = (
+  csvRow: string[]
+): DomainDictionaryCsv => {
+  return {
+    domainName: csvRow[0],
+    domainCode: csvRow[1],
+    localOrGlobal:
+      (csvRow[2] ?? "").toLowerCase() === "local" ? "local" : "global",
+    socialOrEcological:
+      (csvRow[3] ?? "").toLowerCase() === "social"
+        ? "social"
+        : "ecological",
+    domainNarrative: csvRow[4],
+    thrivingDefinition: csvRow[5],
+    whatCouldLookLike: csvRow[6],
+    icon: csvRow[7],
+    order:
+      csvRow[8] && !isNaN(parseInt(csvRow[8])) ? parseInt(csvRow[8]) : 0,
+  }
+}
+
+export const readIndicatorDictionaryItem = (
+  csvRow: string[]
+): IndicatorDictionaryCsv => {
   return {
     domainName: csvRow[0],
     domainCode: csvRow[1],
@@ -67,14 +91,7 @@ export const readDictionaryData = (csvRow: string[]): DictionaryCsv => {
     indicatorDefinition: csvRow[8],
     indicatorSource: csvRow[9],
     indicatorNote: csvRow[10],
-    localOrGlobal:
-      (csvRow[11] ?? "").toLowerCase() === "local" ? "local" : "global",
-    socialOrEcological:
-      (csvRow[12] ?? "").toLowerCase() === "social"
-        ? "social"
-        : "ecological",
-    domainNarrative: csvRow[13],
-    indicatorNarrative: csvRow[14],
+    indicatorNarrative: csvRow[11],
   }
 }
 
@@ -85,8 +102,11 @@ export const importCsvData = () => {
   const csvIndicators = Papa.parse(dataCsv)
   const indicatorCsvData: IndicatorCsv[] = []
 
-  const dictionaryCsvData = Papa.parse(dictionaryCsv)
-  const dictionaryData: DictionaryCsv[] = []
+  const domainDictionaryCsvData = Papa.parse(domainDictionaryCsv)
+  const domainDictionaryData: DomainDictionaryCsv[] = []
+
+  const indicatorDictionaryCsvData = Papa.parse(indicatorDictionaryCsv)
+  const indicatorDictionaryData: IndicatorDictionaryCsv[] = []
 
   // Read Connections CSV Data
   if (csvConnections && csvConnections.data) {
@@ -101,11 +121,24 @@ export const importCsvData = () => {
     (pc) => pc.description !== ""
   )
 
-  // Read Dictionary CSV Data
-  if (dictionaryCsvData && dictionaryCsvData.data) {
-    dictionaryCsvData.data.forEach((data, index) => {
+  // Read Domain Dictionary CSV Data
+  if (domainDictionaryCsvData && domainDictionaryCsvData.data) {
+    domainDictionaryCsvData.data.forEach((data, index) => {
       if (index > 0) {
-        dictionaryData.push(readDictionaryData(data as string[]))
+        domainDictionaryData.push(
+          readDomainDictionaryItem(data as string[])
+        )
+      }
+    })
+  }
+
+  // Read Indicator Dictionary CSV Data
+  if (indicatorDictionaryCsvData && indicatorDictionaryCsvData.data) {
+    indicatorDictionaryCsvData.data.forEach((data, index) => {
+      if (index > 0) {
+        indicatorDictionaryData.push(
+          readIndicatorDictionaryItem(data as string[])
+        )
       }
     })
   }
@@ -145,14 +178,11 @@ export const importCsvData = () => {
 
       // Populated with Dictionary Data later
       domainName: "",
-      domainNarrative: "",
       indicatorName: "",
       indicatorNarrative: "",
       definition: "",
       source: "",
       note: "",
-      localOrGlobal: "global",
-      socialOrEcological: "ecological",
       primary: false,
       baseline: null,
       target: null,
@@ -163,12 +193,11 @@ export const importCsvData = () => {
 
   // Apply the dictionary data to each indicator
   indicatorData.forEach((indicator) => {
-    const dictionary = dictionaryData.find(
+    const dictionary = indicatorDictionaryData.find(
       (dd) => dd.indicatorCode === indicator.indicatorCode
     )
     if (dictionary) {
       indicator.domainName = dictionary.domainName
-      indicator.domainNarrative = dictionary.domainNarrative
       indicator.indicatorName = dictionary.indicatorName
       indicator.indicatorNarrative = dictionary.indicatorNarrative
       indicator.baseline = dictionary.baseline ?? null
@@ -176,32 +205,48 @@ export const importCsvData = () => {
       indicator.definition = dictionary.indicatorDefinition
       indicator.source = dictionary.indicatorSource
       indicator.note = dictionary.indicatorNote
-      indicator.localOrGlobal = dictionary.localOrGlobal
-      indicator.socialOrEcological = dictionary.socialOrEcological
       indicator.primary =
         dictionary.importance === "primary" ? true : false
     }
   })
 
   // Append the CSV Indicator Data into the Domain Data
-  const donutData: DomainData[] = domainData.map((domain) => {
-    const indicators = indicatorData.filter(
-      (id) =>
-        id.domainName.toLowerCase() === domain.name.toLowerCase() &&
-        domain.quarter === `${id.localOrGlobal}_${id.socialOrEcological}`
-    )
-
-    return {
-      ...domain,
-      indicators,
-      code: indicators.length > 0 ? indicators[0].domainCode : "",
-      narrative:
-        indicators.length > 0
-          ? indicators.find((i) => i.domainNarrative !== "")
-              ?.domainNarrative
-          : undefined,
+  const unsortedDomains: DomainData[] = domainDictionaryData.map(
+    (domain) => {
+      const indicators = indicatorData.filter(
+        (id) =>
+          id.domainCode.toLowerCase() === domain.domainCode.toLowerCase()
+      )
+      return {
+        name: domain.domainName,
+        code: domain.domainCode,
+        narrative: domain.domainNarrative,
+        quarter: `${domain.localOrGlobal.toLowerCase()}_${domain.socialOrEcological.toLowerCase()}`,
+        description: domain.thrivingDefinition,
+        target: domain.whatCouldLookLike,
+        symbolId: domain.icon,
+        indicators,
+        order: domain.order,
+      } as DomainData
     }
-  })
+  )
+
+  // Sort the Domains in each lens by their desired order
+  const ls = unsortedDomains.filter((d) => d.quarter === "local_social")
+  const le = unsortedDomains.filter(
+    (d) => d.quarter === "local_ecological"
+  )
+  const gs = unsortedDomains.filter((d) => d.quarter === "global_social")
+  const ge = unsortedDomains.filter(
+    (d) => d.quarter === "global_ecological"
+  )
+
+  const donutData = [
+    ...ls.sort((a, b) => b.order - a.order),
+    ...le.sort((a, b) => b.order - a.order),
+    ...gs.sort((a, b) => a.order - b.order),
+    ...ge.sort((a, b) => a.order - b.order),
+  ]
 
   return { connectionsData, donutData }
 }
@@ -209,31 +254,35 @@ export const importCsvData = () => {
 export const createOutputCsvURL = (donutData: DomainData[]) => {
   const outputCsv: OutputCsv[] = []
 
-  donutData.forEach((data) => {
-    data.indicators.forEach((ind) => {
-      const flattenedItems: OutputCsv[] = ind.data.map((yr) => {
-        return {
-          LOCAL_OR_GLOBAL:
-            ind.localOrGlobal === "local" ? "local" : "global",
-          SOCIAL_OR_ECOLOGICAL:
-            ind.socialOrEcological === "social" ? "social" : "ecological",
-          DOMAIN: ind.domainName,
-          INDICATOR_CODE: ind.indicatorCode,
-          INDICATOR: ind.indicatorName,
-          YEAR: yr.year,
-          VALUE: yr.value,
-          UNIT: yr.unit,
-          TYPE: yr.type,
-          BASELINE: ind.baseline,
-          AMBITION: ind.target,
-          INDICATOR_NARRATIVE: ind.indicatorNarrative,
-          SOURCE: ind.source,
-        }
-      })
+  donutData
+    .filter((dd) => dd.indicators.length > 0)
+    .forEach((domain) => {
+      domain.indicators.forEach((ind) => {
+        const flattenedItems: OutputCsv[] = ind.data.map((yr) => {
+          return {
+            LOCAL_OR_GLOBAL: domain.quarter.includes("local")
+              ? "local"
+              : "global",
+            SOCIAL_OR_ECOLOGICAL: domain.quarter.includes("social")
+              ? "social"
+              : "ecological",
+            DOMAIN: domain.name,
+            INDICATOR_CODE: ind.indicatorCode,
+            INDICATOR: ind.indicatorName,
+            YEAR: yr.year,
+            VALUE: yr.value,
+            UNIT: yr.unit,
+            TYPE: yr.type,
+            BASELINE: ind.baseline,
+            AMBITION: ind.target,
+            INDICATOR_NARRATIVE: ind.indicatorNarrative,
+            SOURCE: ind.source,
+          }
+        })
 
-      outputCsv.push(...flattenedItems)
+        outputCsv.push(...flattenedItems)
+      })
     })
-  })
 
   const csv = Papa.unparse(
     outputCsv.sort((a, b) => {
