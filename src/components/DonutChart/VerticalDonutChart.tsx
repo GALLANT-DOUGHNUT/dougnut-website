@@ -302,6 +302,7 @@ export const VerticalDonutChart = ({
               />
             ) : domain ? (
               <DomainDetails
+                donutData={data}
                 visible={overlayVisible}
                 setVisible={setOverlayVisible}
                 domain={domain}

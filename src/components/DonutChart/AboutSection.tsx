@@ -454,6 +454,7 @@ export const AboutSection = ({
           <Stack direction="row">
             <Box sx={{ width: "65%", borderRadius: "30px" }}>
               <DomainConnectionsFlowchart
+                donutData={data}
                 domain={connectionDomain!}
                 connections={connections
                   .filter(

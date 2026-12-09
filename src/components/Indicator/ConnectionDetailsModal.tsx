@@ -2,15 +2,18 @@ import Box from "@mui/material/Box"
 import Modal from "@mui/material/Modal"
 import type { SxProps } from "@mui/material/styles"
 import Typography from "@mui/material/Typography"
-import type { IndicatorConnection } from "../../types/DonutData"
+import type {
+  DomainData,
+  IndicatorConnection,
+} from "../../types/DonutData"
 import { findIconSrc } from "../../helpers/DonutHelpers"
 import Stack from "@mui/material/Stack"
 import EastIcon from "@mui/icons-material/East"
-import { domainData } from "../../data/DomainData"
 import theme from "../../theme"
 import { useScreenSizes } from "../../hooks/useScreenSizes"
 
 type ConnectionDetailProps = {
+  donutData: DomainData[]
   showConnections: boolean
   openConnections: IndicatorConnection[]
   setOpenConnections: React.Dispatch<
@@ -73,7 +76,11 @@ const arrowStyles: SxProps = {
   px: 4,
 }
 
-const findDomainImage = (name: string, quarter: string) => {
+const findDomainImage = (
+  domainData: DomainData[],
+  name: string,
+  quarter: string
+) => {
   const matchingData = domainData.find(
     (dd) =>
       dd.name.replace(" and ", " & ").toLowerCase() === name &&
@@ -95,6 +102,7 @@ const capitaliseString = (name: string) => {
 }
 
 export const ConnectionsDetailsModal = ({
+  donutData,
   showConnections,
   openConnections,
   setOpenConnections,
@@ -130,10 +138,12 @@ export const ConnectionsDetailsModal = ({
           {openConnections.map(
             (connection: IndicatorConnection, index: number) => {
               const srcImage = findDomainImage(
+                donutData,
                 connection.sourceName,
                 connection.sourceQuarter
               )
               const trgImage = findDomainImage(
+                donutData,
                 connection.targetName,
                 connection.targetQuarter
               )

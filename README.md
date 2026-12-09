@@ -13,7 +13,7 @@ Glasgow's standing is described across over 40 **Domains**. These are categories
 
 Within a particular domain, we may have defined various **Indicators**, which are metrics or measurements that have been compiled to quantify Glasgow's standing in that particular domain. These indicators are based on numeric data from various surveys and studies.
 
-**Note: Not all domains have indicators defined for them**
+**Note: Not all domains have indicators defined for them, but every indicator has a domain**
 
 # Technologies
 
@@ -57,15 +57,15 @@ This site currently does not have an accompanying back-end, **_but this is being
 
 As there is no database, data files are embedded _directly_ and built with the source code. The main data files are in `> src > data`. This site is built from 4 different input files:
 
-- **DomainData.ts** - Base definitions for the Domains that are displayed on the Doughnut itself. Defines the name of each Domain, its lens and the icon used to display it. Contains the text used to display the `Thriving Definition` and `What could this look like?` sections
+- **Domain_Dictionary v1.0.csv** - Base definitions for the Domains that are displayed on the Doughnut itself. Defines the name of each Domain, its lens (local/global/social/ecological) and the icon used to display it. Contains the text used to display the `Thriving Definition` and `What could this look like?` sections, along with optional Domain Narrative for the `Further Information` section
 
-- **Indicators_Dictionary v3.0.csv** - A dictionary file for various indicators defined within each Domain. Cross-referenced against `DomainData` by the Domain Name and lens (i.e Local / Social). Contains specific information for each indicator, including `Baseline` and `Ambition` values, narrative text for each Indicator (and for the Domain) and `Primary` status (whether it's shown on the Dougnut itself)
+- **Indicators_Dictionary v3.0.csv** - A dictionary file for various indicators defined within each Domain. Indicators are linked to their Domains via the Domain Code (`DMNCD`). Contains specific information for each indicator, including `Baseline` and `Ambition` values, narrative text for each Indicator (and for the Domain) and `Primary` status (whether it's shown on the Dougnut itself)
 
 - **GALLANT_Indicators_All.csv** - File containing the actual yearly data for the various Indicators. Linked to the dictionary file via the Domain Code (DMNCD) and Indicator Code (INDCD) headers
 
 - **Glasgow_Interconnections.csv** - _A relatively standalone piece._ Links connectivity descriptions to the various Domains via Domain Name and Lens (i.e **LE** -> **Local / Ecological**). Qualitative descriptions on how domains influence one another.
 
-To update which domains are shown on the Doughnut, **DomainData** should be updated. To update the population of Indicators that exist, both the **Indicators_Dictionary** and **GALLANT_Indicators_All** files should be updated.
+To update which domains are shown on the Doughnut, the **Domain_Dictionary** should be updated. To update the population of Indicators that exist within each Domain, both the **Indicators_Dictionary** and **GALLANT_Indicators_All** files should be updated.
 
 # Deployments
 
@@ -77,7 +77,7 @@ There is (currently) no back-end to this application. The only deployed resource
 
 This repo is publicly accessible and may be used as a template for other cities. To build your own city's portrait, you will need to modify the files inside the `> src > data` directory.
 
-All Domains must be specified in `DomainData.ts`, **_for the Doughnut to render you must specify at least one Domain within each of the 4 lenses._**
+All Domains must be specified in `Domain_Dictionary v1.0.csv`, **_for the Doughnut to render you must specify at least one Domain within each of the 4 lenses._**
 
 You may specify as many or as little Indicators as you choose within the Indicators Dictionary and Data files, but any you specify must adhere to the file structure currently implemented.
 

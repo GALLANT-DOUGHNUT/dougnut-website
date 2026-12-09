@@ -300,6 +300,7 @@ export const UnrolledDonutChart = ({
               />
             ) : domain ? (
               <DomainDetails
+                donutData={data}
                 visible={overlayVisible}
                 setVisible={setOverlayVisible}
                 domain={domain}

@@ -8,10 +8,21 @@ export type IndicatorCsv = {
   type: "real" | "imputed"
 }
 
-export type DictionaryCsv = {
+export type DomainDictionaryCsv = {
   domainName: string
   domainCode: string
+  localOrGlobal: "local" | "global"
+  socialOrEcological: "social" | "ecological"
+  thrivingDefinition: string
+  whatCouldLookLike: string
+  icon: string
   domainNarrative: string
+  order: number
+}
+
+export type IndicatorDictionaryCsv = {
+  domainName: string
+  domainCode: string
   indicatorName: string
   indicatorCode: string
   indicatorNarrative: string
@@ -21,8 +32,6 @@ export type DictionaryCsv = {
   indicatorDefinition: string
   indicatorSource: string
   indicatorNote: string
-  localOrGlobal: "local" | "global"
-  socialOrEcological: "social" | "ecological"
 }
 
 export type OutputCsv = {

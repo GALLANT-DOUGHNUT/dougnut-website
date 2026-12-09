@@ -1,5 +1,11 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react"
 import { useState } from "react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import type { DomainData } from "../../../types/DonutData"
@@ -71,9 +77,7 @@ const makeDomain = (
   quarter,
   description: `${name} domain`,
   target: "Improve outcomes",
-  quotes: "",
   symbolId: "health.png",
-  videoHash: "",
   indicators: [
     {
       domainCode: name.toUpperCase().replaceAll(" ", "_"),
@@ -82,13 +86,8 @@ const makeDomain = (
       definition: "Example indicator",
       source: "Test data",
       note: "",
-      localOrGlobal: quarter.includes("local") ? "Local" : "Global",
-      socialOrEcological: quarter.includes("social")
-        ? "Social"
-        : "Ecological",
       domainName: name,
       indicatorNarrative: "",
-      domainNarrative: "",
       data: [
         {
           year: 2023,
@@ -368,7 +367,9 @@ describe("UnrolledDonutChart", () => {
       <UnrolledDonutChart {...baseProps} domain={domains[0]} showAbout />
     )
 
-    expect(container.querySelector("#about-section-content")).not.toBeNull()
+    expect(
+      container.querySelector("#about-section-content")
+    ).not.toBeNull()
     expect(screen.getByText("The Digital Doughnut")).not.toBeNull()
     expect(screen.queryByText("Community domain")).toBeNull()
   })
