@@ -1,6 +1,6 @@
 # Glasgow's Digital Doughnut
 
-[![DOI](https://zenodo.org/badge/github/905780912.svg)](https://doi.org/10.5281/zenodo.24749026)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25232049.svg)](https://doi.org/10.5281/zenodo.25232049)
 
 This repo contains the source code used to build **Glasgow's Thriving Doughnut**, a roughly 10-year long portrait of the city within the framework of Doughnut Economics.
 
@@ -87,4 +87,4 @@ Any Domains that don't have corresponding Indicator data will display a `Not Kno
 
 The Glasgow Doughnut is a result of hard work from many colleagues within the GALLANT project. This code is publicly accessible, but if you go on to use the code presented here in your own work or research, please include a citation to this repository using this Digital Object Identifier (DOI):
 
-[![DOI](https://zenodo.org/badge/github/905780912.svg)](https://doi.org/10.5281/zenodo.24749026)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25232049.svg)](https://doi.org/10.5281/zenodo.25232049)
